@@ -1,0 +1,19 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Testing and metrics
+.pytest_cache/
+.coverage
+htmlcov/
+
+# AirLink local runtime files
+.server.pid
+logs/
+*.log
+admin_client_data.json
+
