@@ -28,8 +28,8 @@ class TestNoDatabase(unittest.TestCase):
         )
 
     def test_no_database_modules_imported_in_app(self):
-        app_dir = Path(__file__).resolve().parent.parent / "app"
-        for py_file in app_dir.glob("*.py"):
+        app_dir = Path(__file__).resolve().parent.parent / "backend"
+        for py_file in app_dir.rglob("*.py"):
             with open(py_file, "r", encoding="utf-8") as f:
                 content = f.read()
                 self.assertNotIn(

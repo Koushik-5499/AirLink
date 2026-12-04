@@ -1,6 +1,6 @@
 """
 Wi-Fi Connection Manager & Smart Access Point Switcher
-Location: /data/AirLink/app/connection_manager.py
+Location: /data/AirLink/backend/wifi/connection_manager.py
 Implements real connection switching and BSSID pinning through NetworkManager.
 Verifies connection with live system diagnostics, restores connection on failure,
 and provides return to automatic AP roaming.
@@ -12,11 +12,11 @@ import re
 import subprocess
 import threading
 import time
-from typing import Optional, Tuple, List, Dict, Any
+from typing import Optional, List
 
-from app.config import DEFAULT_SWITCH_TIMEOUT_SEC
-from app.models import WifiAP, SwitchResult
-from app.scanner import get_wifi_interface, get_current_link_status
+from backend.config import DEFAULT_SWITCH_TIMEOUT_SEC
+from backend.models import WifiAP, SwitchResult
+from backend.wifi.scanner import get_wifi_interface, get_current_link_status
 
 logger = logging.getLogger("wifi_analyzer.connection_manager")
 

@@ -1,6 +1,6 @@
 """
 AirLink - Smart Wi-Fi Optimizer
-Package entrypoint.
+Backend package entrypoint.
 """
 
 __version__ = "1.0.0"

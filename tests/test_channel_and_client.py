@@ -3,8 +3,8 @@ Tests for Channel Survey Telemetry and Client Count Privacy Guardrails
 """
 
 import unittest
-from app.channel_analyzer import get_iw_survey_statistics
-from app.client_research import get_client_count_for_bssid, UNAVAILABLE_MSG
+from backend.wifi.channel_analyzer import get_iw_survey_statistics
+from backend.wifi.client_research import get_client_count_for_bssid, UNAVAILABLE_MSG
 
 class TestChannelAndClient(unittest.TestCase):
     def test_iw_survey_unavailable_handling(self):

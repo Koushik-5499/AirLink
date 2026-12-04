@@ -4,7 +4,7 @@ Tests for FastAPI Endpoints and Dashboard Routing
 
 import unittest
 from fastapi.testclient import TestClient
-from app.api import app
+from backend.api import app
 
 class TestAPI(unittest.TestCase):
     def setUp(self):

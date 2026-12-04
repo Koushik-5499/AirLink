@@ -17,3 +17,6 @@ logs/
 *.log
 admin_client_data.json
 
+# OS / Editor artifacts
+.DS_Store
+*.swp

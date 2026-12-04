@@ -1,21 +1,20 @@
 """
 Access Point Optimizer & Auto-Selection Engine
-Location: /data/AirLink/app/optimizer.py
+Location: /data/AirLink/backend/services/optimizer.py
 Calculates composite quality scores, ranks performance metrics, and recommends
 the best access point candidate. Strictly requires confirmation before switching.
 """
 
 from typing import List, Optional
-from app.config import (
+from backend.config import (
     WEIGHT_DOWNLOAD,
     WEIGHT_UPLOAD,
     WEIGHT_GATEWAY_LATENCY,
-    WEIGHT_INTERNET_LATENCY,
     WEIGHT_PACKET_LOSS,
     WEIGHT_JITTER,
     WEIGHT_SIGNAL
 )
-from app.models import WifiAP, BestNetworkMetrics, AutoSelectResponse
+from backend.models import WifiAP, BestNetworkMetrics, AutoSelectResponse
 
 def normalize_download(speed_mbps: Optional[float]) -> float:
     if not speed_mbps or speed_mbps <= 0:

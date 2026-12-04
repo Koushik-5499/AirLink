@@ -8,7 +8,7 @@ No unauthorized ARP scanning, packet sniffing, or MAC probing.
 import json
 import logging
 from typing import Tuple, Optional
-from app.config import ADMIN_DATA_FILE
+from backend.config import ADMIN_DATA_FILE
 
 logger = logging.getLogger("wifi_analyzer.client_research")
 

@@ -3,7 +3,7 @@ Tests for Live Performance Measurement Functions
 """
 
 import unittest
-from app.performance import ping_target, get_default_gateway, test_dns_latency as measure_dns_latency
+from backend.services.performance import ping_target, get_default_gateway, test_dns_latency as measure_dns_latency
 
 class TestPerformance(unittest.TestCase):
     def test_ping_loopback(self):

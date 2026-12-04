@@ -1,20 +1,19 @@
 """
 Real-time Wi-Fi Scanner and Interface Discovery
-Location: /data/AirLink/app/scanner.py
+Location: /data/AirLink/backend/wifi/scanner.py
 Dynamically discovers wireless interfaces and scans live Wi-Fi networks using nmcli and iw.
 """
 
-import os
 import re
 import subprocess
 import logging
-from typing import List, Optional, Tuple, Dict, Any
+from typing import List, Optional, Tuple, Dict
 from pathlib import Path
 
-from app.config import CONFIGURED_INTERFACE
-from app.models import WifiAP, CurrentConnectionInfo
-from app.channel_analyzer import get_iw_survey_statistics
-from app.client_research import get_client_count_for_bssid
+from backend.config import CONFIGURED_INTERFACE
+from backend.models import WifiAP, CurrentConnectionInfo
+from backend.wifi.channel_analyzer import get_iw_survey_statistics
+from backend.wifi.client_research import get_client_count_for_bssid
 
 logger = logging.getLogger("wifi_analyzer.scanner")
 

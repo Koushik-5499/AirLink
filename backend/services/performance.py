@@ -1,6 +1,6 @@
 """
 Live Performance Testing Engine
-Location: /data/AirLink/app/performance.py
+Location: /data/AirLink/backend/services/performance.py
 Measures actual network performance (latency, jitter, packet loss, download, upload).
 Strictly real measurements: no invented results, no simulated speed, no PHY bitrate substitutes.
 """
@@ -13,16 +13,12 @@ import time
 from typing import Dict, Any, Optional, Tuple
 import httpx
 
-from app.config import (
-    DEFAULT_PING_TARGET,
-    FALLBACK_PING_TARGET,
+from backend.config import (
     DEFAULT_DNS_TARGET,
     DEFAULT_PING_COUNT,
     DEFAULT_PING_TIMEOUT_SEC,
     DEFAULT_SPEEDTEST_BYTES,
-    DEFAULT_UPLOAD_BYTES,
-    DOWNLOAD_TEST_ENDPOINTS,
-    UPLOAD_TEST_ENDPOINTS
+    DEFAULT_UPLOAD_BYTES
 )
 
 logger = logging.getLogger("wifi_analyzer.performance")

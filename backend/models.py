@@ -1,6 +1,6 @@
 """
 Pydantic Models for AirLink – Smart Wi-Fi Optimizer
-Location: /data/AirLink/app/models.py
+Location: /data/AirLink/backend/models.py
 No database models. In-memory data structures only.
 """
 

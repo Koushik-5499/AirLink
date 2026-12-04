@@ -3,13 +3,13 @@ Tests for Scanner, Same-SSID Detection, and Interface Discovery
 """
 
 import unittest
-from app.scanner import (
+from backend.wifi.scanner import (
     freq_to_band,
     freq_to_channel,
     split_nmcli_line,
     group_same_ssid_candidates
 )
-from app.models import WifiAP
+from backend.models import WifiAP
 
 class TestScanner(unittest.TestCase):
     def test_freq_to_band(self):

@@ -3,8 +3,8 @@ Tests for Connection Manager BSSID Validation and Safety Guardrails
 """
 
 import unittest
-from app.connection_manager import ConnectionManager, BSSID_REGEX
-from app.models import WifiAP
+from backend.wifi.connection_manager import ConnectionManager, BSSID_REGEX
+from backend.models import WifiAP
 
 class TestConnection(unittest.TestCase):
     def test_bssid_validation(self):

@@ -10,11 +10,11 @@ Strictly live system measurements. No database.
 import argparse
 import sys
 import uvicorn
-from app.config import SERVER_HOST, SERVER_PORT
-from app.scanner import get_wifi_interface, get_current_link_status, scan_wifi, group_same_ssid_candidates
-from app.connection_manager import ConnectionManager
-from app.performance import get_default_gateway, ping_target, measure_download_speed, measure_upload_speed
-from app.optimizer import recommend_best_candidate
+from backend.config import SERVER_HOST, SERVER_PORT
+from backend.wifi.scanner import get_wifi_interface, get_current_link_status, scan_wifi, group_same_ssid_candidates
+from backend.wifi.connection_manager import ConnectionManager
+from backend.services.performance import get_default_gateway, ping_target, measure_download_speed, measure_upload_speed
+from backend.services.optimizer import recommend_best_candidate
 
 def cmd_serve(args):
     """Starts the localhost web dashboard."""
@@ -27,7 +27,7 @@ def cmd_serve(args):
     print(f" Binding       : {host} (Strict Localhost)")
     print(f" Data Mode     : Live System Measurements Only (No Database)")
     print("=" * 70)
-    uvicorn.run("app.api:app", host=host, port=port, log_level="info")
+    uvicorn.run("backend.api:app", host=host, port=port, log_level="info")
 
 def cmd_status(args):
     """Displays current active Wi-Fi link parameters."""

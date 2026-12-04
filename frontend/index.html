@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirLink – Smart Wi-Fi Optimizer</title>
+    <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="ambient-shape shape-blue"></div>
+    <div class="ambient-shape shape-pink"></div>
+    <div class="ambient-shape shape-lavender"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand-group">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                        <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                        <circle cx="12" cy="20" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>AirLink – Smart Wi-Fi Optimizer</h1>
+                    <p>Find the best connection. Switch instantly. &bull; No Database &bull; Strictly 127.0.0.1</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    <span id="connStateBadge">LIVE SYSTEM</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Status Toast Bar -->
+        <div class="status-bar">
+            <div class="status-msg">
+                <div class="spinner" id="globalSpinner"></div>
+                <span id="globalStatus">Initializing dashboard...</span>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500;" id="lastUpdated">Updated: --</div>
+        </div>
+
+        <!-- SECTION A: Current Connection -->
+        <section class="glass-panel">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title-tag">A</span>
+                    <span>Current Connection</span>
+                </div>
+                <div id="activeIfaceBadge" class="badge badge-blue">Interface: detecting...</div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Active SSID</div>
+                    <div class="metric-value" id="curSSID">--</div>
+                    <div class="metric-sub" id="curConnName">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Hardware BSSID</div>
+                    <div class="metric-value bssid-code" id="curBSSID">--:--:--:--:--:--</div>
+                    <div class="metric-sub" id="curFreq">-- MHz</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Channel & Band</div>
+                    <div class="metric-value" id="curChannel" style="color: #0369A1;">--</div>
+                    <div class="metric-sub" id="curBand">--</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Signal Quality</div>
+                    <div class="metric-value" id="curSignal" style="color: #BE185D;">-- dBm</div>
+                    <div class="metric-sub" id="curSignalPct">--% Signal</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Link Status</div>
+                    <div class="metric-value" id="curStatusText">Disconnected</div>
+                    <div class="metric-sub" id="curIP">IP: --</div>
+                </div>
+            </div>
+            <div class="note-box" id="channelSurveyNote">
+                Channel utilization unavailable on this Wi-Fi adapter/driver.
+            </div>
+        </section>
+
+        <!-- SECTION B: Available Access Points -->
+        <section class="glass-panel">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title-tag">B</span>
+                    <span>Available Access Points</span>
+                    <span class="badge badge-purple" id="candidateCountBadge">0 Candidates</span>
+                </div>
+                <div class="ssid-selector-group">
+                    <label for="ssidSelect">Active Network:</label>
+                    <select id="ssidSelect" onchange="onSelectSSIDChange(this.value)">
+                        <option value="">Select SSID...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="note-box" style="margin-top: 0; margin-bottom: 18px;" id="sameSsidExplanation">
+                Scanning for multiple access points broadcasting the same network. One-click switching requires at least two distinct BSSIDs.
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Channel</th>
+                            <th>Band</th>
+                            <th>BSSID</th>
+                            <th>Signal</th>
+                            <th>Connected Devices</th>
+                            <th>Download</th>
+                            <th>Upload</th>
+                            <th>Latency</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="apTableBody">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                No access points scanned yet. Click 'Scan Networks' to discover nearby APs.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION C: Best Network -->
+        <section class="glass-panel">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title-tag">C</span>
+                    <span>Best Network</span>
+                </div>
+                <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">Empirical Measurements Only</span>
+            </div>
+            <div class="best-grid">
+                <div class="best-card download">
+                    <div class="best-title">Best Measured Download</div>
+                    <div class="best-metric" id="bestDownloadMetric" style="color: #0284C7;">-- Mbps</div>
+                    <div class="best-desc" id="bestDownloadDesc">Run tests to identify fastest AP</div>
+                </div>
+                <div class="best-card upload">
+                    <div class="best-title">Best Measured Upload</div>
+                    <div class="best-metric" id="bestUploadMetric" style="color: #DB2777;">-- Mbps</div>
+                    <div class="best-desc" id="bestUploadDesc">Run tests to identify fastest AP</div>
+                </div>
+                <div class="best-card latency">
+                    <div class="best-title">Lowest Latency</div>
+                    <div class="best-metric" id="bestLatencyMetric" style="color: #7C3AED;">-- ms</div>
+                    <div class="best-desc" id="bestLatencyDesc">Run tests to identify lowest ping</div>
+                </div>
+                <div class="best-card overall highlight">
+                    <div class="best-title">Best Overall Measured Option</div>
+                    <div class="best-metric" id="bestOverallMetric" style="color: #0F766E;">-- / 100</div>
+                    <div class="best-desc" id="bestOverallDesc">Composite Quality Score</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION D: Controls -->
+        <section class="glass-panel">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title-tag">D</span>
+                    <span>Controls</span>
+                </div>
+            </div>
+            <div class="controls-bar">
+                <button class="btn btn-primary" id="btnScan" onclick="triggerScan()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="m16 12-4-4-4 4"></path>
+                        <path d="M12 16V8"></path>
+                    </svg>
+                    <span>Scan Networks</span>
+                </button>
+                <button class="btn btn-secondary" id="btnTestCurrent" onclick="testCurrentConnection()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    <span>Test Current Connection</span>
+                </button>
+                <button class="btn btn-secondary" id="btnTestAll" onclick="openTestAllModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                    <span>Test All Access Points</span>
+                </button>
+                <button class="btn btn-green" id="btnAutoSelect" onclick="openAutoSelectModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Auto Select Best Access Point</span>
+                </button>
+                <button class="btn btn-outline-blue" id="btnAutoRoam" onclick="returnToAutomaticSelection()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                        <path d="M16 21h5v-5"></path>
+                    </svg>
+                    <span>Automatic Selection</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION E: Live Ping & Channel Monitor -->
+        <section class="glass-panel" id="sectionTerminal">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title-tag">E</span>
+                    <span>Live Ping &amp; Channel Monitor</span>
+                    <span class="badge badge-green" id="terminalLiveBadge">
+                        <span class="live-dot" style="width:6px;height:6px;"></span> LIVE ICMP STREAM
+                    </span>
+                </div>
+                <div class="terminal-header-actions">
+                    <button class="btn btn-sm btn-secondary" id="btnTogglePing" onclick="togglePingStream()" title="Pause or Resume Live Ping">
+                        <span id="btnTogglePingText">⏸ Pause</span>
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="clearTerminalLogs()" title="Clear terminal screen">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        Clear
+                    </button>
+                    <button class="btn btn-sm btn-secondary" id="btnCopyTerminal" onclick="copyTerminalLogs()" title="Copy all output to clipboard">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy
+                    </button>
+                    <label class="terminal-autoscroll-label">
+                        <input type="checkbox" id="terminalAutoScroll" checked> Auto-Scroll
+                    </label>
+                </div>
+            </div>
+
+            <!-- Connected Channel & Active Gateway Strip -->
+            <div class="terminal-channel-strip">
+                <div class="channel-strip-item">
+                    <span class="channel-strip-label">Connected Channel:</span>
+                    <span class="channel-strip-val" id="termActiveChannel" style="color: #0369A1;">Ch -- (-- GHz)</span>
+                </div>
+                <div class="channel-strip-item">
+                    <span class="channel-strip-label">Active BSSID:</span>
+                    <span class="channel-strip-val bssid-code" id="termActiveBSSID" style="color: #475569;">--:--:--:--:--:--</span>
+                </div>
+                <div class="channel-strip-item">
+                    <span class="channel-strip-label">Ping Target:</span>
+                    <span class="channel-strip-val" id="termActiveTarget" style="color: #0F766E;">Gateway (detecting...)</span>
+                </div>
+                <div class="channel-strip-item">
+                    <span class="channel-strip-label">Packet Cadence:</span>
+                    <span class="channel-strip-val" style="color: #7C3AED;">1.0s ICMP Loop</span>
+                </div>
+            </div>
+
+            <!-- Terminal Screen Window -->
+            <div class="terminal-window">
+                <div class="terminal-window-bar">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="terminal-window-title" id="terminalWindowTitle">airlink@ping-monitor: ~ / live-icmp-stream (wlp0s20f3)</div>
+                    <div class="terminal-window-meta">Live ICMP Ping &bull; Channel-Stamped</div>
+                </div>
+                <div class="terminal-screen" id="terminalScreen">
+                    <!-- Dynamic live stream logs inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>AirLink – Smart Wi-Fi Optimizer &bull; Open-Source &bull; Linux NetworkManager &bull; Strictly 127.0.0.1</p>
+        </footer>
+    </div>
+
+    <!-- Auto-Select Confirmation Modal -->
+    <div class="modal-overlay" id="autoSelectModal">
+        <div class="modal-card">
+            <div class="modal-title" id="autoModalTitle">Confirm Access Point Switch</div>
+            <div class="modal-body" id="autoModalBody">
+                Evaluating candidate access points...
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('autoSelectModal')">Cancel</button>
+                <button class="btn btn-green" id="btnConfirmAutoSwitch" onclick="confirmAutoSwitch()">Connect & Switch</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test All Warning Modal -->
+    <div class="modal-overlay" id="testAllModal">
+        <div class="modal-card">
+            <div class="modal-title">Test All Candidate Access Points</div>
+            <div class="modal-body">
+                <p><strong>Notice:</strong> To accurately measure throughput, latency, and packet loss on another access point, the active Wi-Fi connection must temporarily switch to each candidate BSSID in sequence.</p>
+                <p style="margin-top: 10px;">Network connectivity may pause for a few seconds during switching. Once completed, measurements will be displayed for fair comparison.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('testAllModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="proceedTestAll()">Proceed with Testing</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

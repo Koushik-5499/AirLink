@@ -3,8 +3,8 @@ Tests for Optimizer, Scoring, and Auto-Selection
 """
 
 import unittest
-from app.models import WifiAP
-from app.optimizer import (
+from backend.models import WifiAP
+from backend.services.optimizer import (
     calculate_ap_quality_score,
     rank_best_metrics,
     recommend_best_candidate,

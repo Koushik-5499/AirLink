@@ -2,13 +2,13 @@
 # ==============================================================================
 # AirLink – Smart Wi-Fi Optimizer
 # Dashboard Stop Script
-# Gracefully stops background dashboard server processes
 # ==============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$ROOT_DIR"
 
-PID_FILE="$SCRIPT_DIR/.server.pid"
+PID_FILE="$ROOT_DIR/.server.pid"
 STOPPED=0
 
 if [ -f "$PID_FILE" ]; then
@@ -16,8 +16,7 @@ if [ -f "$PID_FILE" ]; then
     if kill -0 "$PID" 2>/dev/null; then
         echo "[*] Stopping AirLink server (PID: $PID)..."
         kill "$PID" 2>/dev/null || true
-        # Wait up to 5 seconds
-        for i in {1..10}; do
+        for _ in {1..10}; do
             if ! kill -0 "$PID" 2>/dev/null; then
                 break
             fi
@@ -33,7 +32,6 @@ if [ -f "$PID_FILE" ]; then
     rm -f "$PID_FILE"
 fi
 
-# Fallback: check for any python uvicorn running on port 8000 bound to this directory
 PIDS=$(pgrep -f "main.py serve" || true)
 if [ -n "$PIDS" ]; then
     echo "[*] Stopping matching background process(es): $PIDS"

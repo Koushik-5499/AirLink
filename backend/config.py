@@ -1,6 +1,6 @@
 """
 Configuration for AirLink – Smart Wi-Fi Optimizer
-Location: /data/AirLink/app/config.py
+Location: /data/AirLink/backend/config.py
 All measurements and operations are live. No database is used.
 """
 
@@ -9,10 +9,11 @@ from pathlib import Path
 
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
 LOGS_DIR = BASE_DIR / "logs"
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Server Configuration (Strictly bound to localhost)
+# Server Configuration (Strictly bound to localhost by default)
 SERVER_HOST = os.getenv("AIRLINK_HOST", os.getenv("WIFI_ANALYZER_HOST", "127.0.0.1"))
 SERVER_PORT = int(os.getenv("AIRLINK_PORT", os.getenv("WIFI_ANALYZER_PORT", "8000")))
 
@@ -58,3 +59,4 @@ UPLOAD_TEST_ENDPOINTS = [
 # Optional Authorized Administrator Client Count Data File
 # Only loaded if an authorized network administrator provides it.
 ADMIN_DATA_FILE = BASE_DIR / "admin_client_data.json"
+

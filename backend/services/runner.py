@@ -1,6 +1,6 @@
 """
 Live Performance Runner & Testing Orchestrator
-Location: /data/AirLink/app/runner.py
+Location: /data/AirLink/backend/services/runner.py
 Orchestrates live measurements on active or candidate access points.
 All data is stored in-memory. No database is used.
 Clearly manages temporary connection switches when testing candidate BSSIDs.
@@ -11,18 +11,16 @@ import threading
 import time
 from typing import Optional, List, Dict, Any, Callable, Tuple
 
-from app.models import WifiAP, CurrentConnectionInfo
-from app.scanner import get_wifi_interface, get_current_link_status, scan_wifi
-from app.connection_manager import ConnectionManager
-from app.performance import (
+from backend.models import WifiAP, now_iso
+from backend.wifi.scanner import get_current_link_status
+from backend.wifi.connection_manager import ConnectionManager
+from backend.services.performance import (
     get_default_gateway,
     ping_target,
-    test_dns_latency,
     measure_download_speed,
     measure_upload_speed
 )
-from app.optimizer import calculate_ap_quality_score, rank_best_metrics
-from app.models import now_iso
+from backend.services.optimizer import calculate_ap_quality_score
 
 logger = logging.getLogger("airlink.runner")
 

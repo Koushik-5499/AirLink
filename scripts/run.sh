@@ -7,9 +7,10 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$ROOT_DIR"
 
-VENV_DIR="$SCRIPT_DIR/venv"
+VENV_DIR="$ROOT_DIR/venv"
 
 if [ ! -f "$VENV_DIR/bin/python" ]; then
     echo "[*] Virtual environment not found. Running installer..."
@@ -21,3 +22,4 @@ if [ $# -eq 0 ]; then
 else
     exec "$VENV_DIR/bin/python" main.py "$@"
 fi
+

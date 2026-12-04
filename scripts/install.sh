@@ -3,21 +3,20 @@
 # AirLink – Smart Wi-Fi Optimizer
 # Automated Installation & Dependency Setup Script
 # Works across Linux distributions: Fedora, Debian/Ubuntu, Arch, openSUSE
-# Tagline: Find the best connection. Switch instantly.
 # ==============================================================================
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$ROOT_DIR"
 
 echo "======================================================================"
 echo " AirLink – Smart Wi-Fi Optimizer"
 echo " Installation & System Dependency Verification"
-echo " Directory: $SCRIPT_DIR"
+echo " Directory: $ROOT_DIR"
 echo "======================================================================"
 
-# 1. Detect Linux Distribution
 DISTRO="unknown"
 if [ -f /etc/fedora-release ]; then
     DISTRO="fedora"
@@ -35,9 +34,7 @@ else
     echo "[!] Notice: Linux distribution not specifically recognized. Checking commands..."
 fi
 
-# 2. Check Required System Utilities
 MISSING_CMDS=()
-
 check_command() {
     if ! command -v "$1" &> /dev/null; then
         echo "[✗] Missing system command: $1"
@@ -75,7 +72,6 @@ if [ ${#MISSING_CMDS[@]} -gt 0 ]; then
     exit 1
 fi
 
-# 3. Verify Python Version (>= 3.9)
 PYTHON_VER=$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
 PYTHON_MAJOR=$(python3 -c 'import sys; print(sys.version_info.major)')
 PYTHON_MINOR=$(python3 -c 'import sys; print(sys.version_info.minor)')
@@ -87,8 +83,7 @@ else
     echo "[✓] Python version: $PYTHON_VER"
 fi
 
-# 4. Create Isolated Python Virtual Environment
-VENV_DIR="$SCRIPT_DIR/venv"
+VENV_DIR="$ROOT_DIR/venv"
 if [ ! -d "$VENV_DIR" ]; then
     echo "[*] Creating virtual environment at $VENV_DIR..."
     python3 -m venv "$VENV_DIR"
@@ -96,30 +91,26 @@ else
     echo "[✓] Virtual environment exists at $VENV_DIR"
 fi
 
-# 5. Install / Upgrade Dependencies
 echo "[*] Installing Python packages from requirements.txt..."
 "$VENV_DIR/bin/python" -m pip install --upgrade pip setuptools wheel
-"$VENV_DIR/bin/python" -m pip install -r "$SCRIPT_DIR/requirements.txt"
+"$VENV_DIR/bin/python" -m pip install -r "$ROOT_DIR/requirements.txt"
 
-# 6. Set Executable Permissions
-chmod +x "$SCRIPT_DIR/install.sh"
-chmod +x "$SCRIPT_DIR/start.sh"
-chmod +x "$SCRIPT_DIR/stop.sh"
-chmod +x "$SCRIPT_DIR/run.sh"
-chmod +x "$SCRIPT_DIR/main.py"
-mkdir -p "$SCRIPT_DIR/logs"
+chmod +x "$ROOT_DIR/scripts/"*.sh
+chmod +x "$ROOT_DIR/main.py"
+mkdir -p "$ROOT_DIR/logs"
 
 echo ""
 echo "======================================================================"
 echo "Installation complete!"
 echo ""
 echo "To start the live localhost dashboard, run:"
-echo "  ./start.sh"
+echo "  ./scripts/start.sh"
 echo ""
 echo "Then open in your browser:"
 echo "  http://127.0.0.1:8000"
 echo ""
 echo "For terminal CLI usage, run:"
-echo "  ./run.sh status"
-echo "  ./run.sh scan"
+echo "  ./scripts/run.sh status"
+echo "  ./scripts/run.sh scan"
 echo "======================================================================"
+

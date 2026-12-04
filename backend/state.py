@@ -1,6 +1,6 @@
 """
 Live In-Memory Dashboard State Manager
-Location: /data/AirLink/app/state.py
+Location: /data/AirLink/backend/state.py
 Maintains real-time ephemeral state for the dashboard and active WebSocket connections.
 No persistent storage or database. Discarded cleanly on exit.
 """
@@ -12,21 +12,18 @@ import threading
 from typing import Optional, List, Dict, Set
 from fastapi import WebSocket
 
-from app.models import (
+from backend.models import (
     WifiAP,
     CurrentConnectionInfo,
-    BestNetworkMetrics,
     DashboardState,
-    TerminalLogEntry,
     now_iso
 )
-from app.scanner import (
-    get_wifi_interface,
+from backend.wifi.scanner import (
     get_current_link_status,
     scan_wifi,
     group_same_ssid_candidates
 )
-from app.optimizer import rank_best_metrics
+from backend.services.optimizer import rank_best_metrics
 
 logger = logging.getLogger("wifi_analyzer.state")
 
